@@ -37,6 +37,7 @@ const selector = (state) => ({
   edges: state.edges,
   getNodeID: state.getNodeID,
   addNode: state.addNode,
+  removeEdge: state.removeEdge,
   onNodesChange: state.onNodesChange,
   onEdgesChange: state.onEdgesChange,
   onConnect: state.onConnect,
@@ -50,6 +51,7 @@ export const PipelineUI = () => {
     edges,
     getNodeID,
     addNode,
+    removeEdge,
     onNodesChange,
     onEdgesChange,
     onConnect,
@@ -113,8 +115,10 @@ export const PipelineUI = () => {
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           onConnect={onConnect}
+          onEdgeClick={(_, edge) => removeEdge(edge.id)}
           onDrop={onDrop}
           onDragOver={onDragOver}
+          deleteKeyCode={["Backspace", "Delete"]}
           onInit={setReactFlowInstance}
           nodeTypes={nodeTypes}
           proOptions={proOptions}
