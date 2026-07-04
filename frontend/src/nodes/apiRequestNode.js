@@ -1,7 +1,7 @@
 // apiRequestNode.js
 
 import { useState } from "react";
-import BaseNode from "../components/baseNode";
+import BaseNode, { AutoResizeTextInput } from "../components/baseNode";
 import { Send } from "lucide-react";
 
 export const ApiRequestNode = ({ id, data }) => {
@@ -21,8 +21,7 @@ export const ApiRequestNode = ({ id, data }) => {
     >
       <div className="flex flex-col gap-2">
         <label className="text-xs text-gray-600">URL</label>
-        <input
-          className="px-2 py-1 border rounded text-sm"
+        <AutoResizeTextInput
           value={url}
           onChange={(e) => setUrl(e.target.value)}
         />

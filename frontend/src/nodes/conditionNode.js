@@ -1,7 +1,7 @@
 // conditionNode.js
 
 import { useState } from "react";
-import BaseNode from "../components/baseNode";
+import BaseNode, { AutoResizeTextInput } from "../components/baseNode";
 import { Slash } from "lucide-react";
 
 export const ConditionNode = ({ id, data }) => {
@@ -26,8 +26,7 @@ export const ConditionNode = ({ id, data }) => {
     >
       <div className="flex flex-col gap-2">
         <label className="text-xs text-gray-600">Left</label>
-        <input
-          className="px-2 py-1 border rounded text-sm"
+        <AutoResizeTextInput
           value={left}
           onChange={(e) => setLeft(e.target.value)}
         />
@@ -45,8 +44,7 @@ export const ConditionNode = ({ id, data }) => {
         </select>
 
         <label className="text-xs text-gray-600">Right</label>
-        <input
-          className="px-2 py-1 border rounded text-sm"
+        <AutoResizeTextInput
           value={right}
           onChange={(e) => setRight(e.target.value)}
         />

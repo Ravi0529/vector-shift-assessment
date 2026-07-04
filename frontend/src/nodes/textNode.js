@@ -1,7 +1,7 @@
 // textNode.js
 
 import { useState } from "react";
-import BaseNode from "../components/baseNode";
+import BaseNode, { AutoResizeTextInput } from "../components/baseNode";
 import { Type } from "lucide-react";
 
 export const TextNode = ({ id, data }) => {
@@ -17,9 +17,7 @@ export const TextNode = ({ id, data }) => {
     >
       <div className="flex flex-col gap-2">
         <label className="text-xs text-gray-600">Text</label>
-        <input
-          className="px-2 py-1 border rounded text-sm w-full"
-          type="text"
+        <AutoResizeTextInput
           value={currText}
           onChange={(e) => setCurrText(e.target.value)}
         />

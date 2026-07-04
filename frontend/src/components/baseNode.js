@@ -1,6 +1,22 @@
 import React from "react";
 import { Handle, Position } from "reactflow";
 import { Box } from "lucide-react";
+import TextareaAutosize from "react-textarea-autosize";
+import clsx from "clsx";
+
+export function AutoResizeTextInput({ className = "", ...props }) {
+  return (
+    <TextareaAutosize
+      minRows={1}
+      maxRows={8}
+      className={clsx(
+        "w-full resize-none overflow-hidden rounded border border-gray-300 px-2 py-1 text-sm leading-5",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
 
 export default function BaseNode({
   id,
