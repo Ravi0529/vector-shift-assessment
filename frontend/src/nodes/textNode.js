@@ -32,7 +32,6 @@ export function resolveTemplateText(text = "", values = {}) {
 export const TextNode = ({ id, data }) => {
   const [currText, setCurrText] = useState(data?.text || "{{input}}");
   const variables = parseTemplateVariables(currText);
-  const resolvedText = resolveTemplateText(currText, data?.inputValues || {});
 
   return (
     <BaseNode
@@ -45,6 +44,7 @@ export const TextNode = ({ id, data }) => {
       outputs={[{ id: "output", label: "Text" }]}
       width={300}
       Icon={Type}
+      showInputLabels
     >
       <div className="flex flex-col gap-2">
         <label className="text-xs text-gray-600">Text</label>

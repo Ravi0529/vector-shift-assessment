@@ -28,6 +28,7 @@ export default function BaseNode({
   height = 100,
   children,
   Icon,
+  showInputLabels = false,
 }) {
   const IconToRender = Icon || Box;
   const removeNode = useStore((state) => state.removeNode);
@@ -78,7 +79,7 @@ export default function BaseNode({
                   marginLeft: "-1px",
                 }}
               />
-              {h.label ? (
+              {showInputLabels && h.label ? (
                 <span className="ml-2 rounded-full border border-purple-200 bg-purple-50 px-2 py-0.5 text-[10px] font-medium text-purple-700 whitespace-nowrap">
                   {h.label}
                 </span>

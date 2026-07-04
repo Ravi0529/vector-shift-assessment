@@ -20,7 +20,7 @@ export const SubmitButton = () => {
     setResult(null);
 
     try {
-      const response = await fetch("http://localhost:8001/pipelines/parse", {
+      const response = await fetch("http://localhost:8000/pipelines/parse", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -35,8 +35,8 @@ export const SubmitButton = () => {
 
       setResult(data);
       setIsModalOpen(true);
-    } catch (err) {
-      setError(err.message || "Unable to analyze pipeline");
+    } catch (error) {
+      setError(error.message || "Unable to analyze pipeline");
       setIsModalOpen(true);
     } finally {
       setIsSubmitting(false);
