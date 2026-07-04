@@ -1,35 +1,29 @@
 // textNode.js
 
-import { useState } from 'react';
-import { Handle, Position } from 'reactflow';
+import { useState } from "react";
+import BaseNode from "../components/baseNode";
+import { Type } from "lucide-react";
 
 export const TextNode = ({ id, data }) => {
-  const [currText, setCurrText] = useState(data?.text || '{{input}}');
-
-  const handleTextChange = (e) => {
-    setCurrText(e.target.value);
-  };
+  const [currText, setCurrText] = useState(data?.text || "{{input}}");
 
   return (
-    <div style={{width: 200, height: 80, border: '1px solid black'}}>
-      <div>
-        <span>Text</span>
+    <BaseNode
+      id={id}
+      label="Text"
+      outputs={[{ id: "output", label: "Text" }]}
+      width={300}
+      Icon={Type}
+    >
+      <div className="flex flex-col gap-2">
+        <label className="text-xs text-gray-600">Text</label>
+        <input
+          className="px-2 py-1 border rounded text-sm w-full"
+          type="text"
+          value={currText}
+          onChange={(e) => setCurrText(e.target.value)}
+        />
       </div>
-      <div>
-        <label>
-          Text:
-          <input 
-            type="text" 
-            value={currText} 
-            onChange={handleTextChange} 
-          />
-        </label>
-      </div>
-      <Handle
-        type="source"
-        position={Position.Right}
-        id={`${id}-output`}
-      />
-    </div>
+    </BaseNode>
   );
-}
+};
