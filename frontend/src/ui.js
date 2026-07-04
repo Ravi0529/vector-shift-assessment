@@ -11,10 +11,10 @@ import { LLMNode } from "./nodes/llmNode";
 import { OutputNode } from "./nodes/outputNode";
 import { TextNode } from "./nodes/textNode";
 import { ApiRequestNode } from "./nodes/apiRequestNode";
-import { ConditionNode } from "./nodes/conditionNode";
 import { JsonParserNode } from "./nodes/jsonParserNode";
 import { KnowledgeNode } from "./nodes/knowledgeNode";
 import { WebSearchNode } from "./nodes/webSearchNode";
+import { VectorSearchNode } from "./nodes/vectorSearchNode";
 
 import "reactflow/dist/style.css";
 
@@ -26,10 +26,10 @@ const nodeTypes = {
   customOutput: OutputNode,
   text: TextNode,
   apiRequest: ApiRequestNode,
-  condition: ConditionNode,
   jsonParser: JsonParserNode,
   knowledge: KnowledgeNode,
   webSearch: WebSearchNode,
+  vectorSearch: VectorSearchNode,
 };
 
 const selector = (state) => ({

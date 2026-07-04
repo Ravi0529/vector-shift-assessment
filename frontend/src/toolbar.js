@@ -7,10 +7,10 @@ import {
   Download,
   Type,
   Send,
-  Slash,
   Hash,
   Book,
   Search,
+  ScanSearch,
 } from "lucide-react";
 
 export const PipelineToolbar = () => {
@@ -22,10 +22,10 @@ export const PipelineToolbar = () => {
         <DraggableNode type="customOutput" label="Output" Icon={Download} />
         <DraggableNode type="text" label="Text" Icon={Type} />
         <DraggableNode type="apiRequest" label="API" Icon={Send} />
-        <DraggableNode type="condition" label="Condition" Icon={Slash} />
         <DraggableNode type="jsonParser" label="JSON" Icon={Hash} />
         <DraggableNode type="knowledge" label="Knowledge" Icon={Book} />
         <DraggableNode type="webSearch" label="Search" Icon={Search} />
+        <DraggableNode type="vectorSearch" label="Vector Search" Icon={ScanSearch} />
       </div>
     </div>
   );
