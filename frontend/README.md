@@ -1,70 +1,64 @@
-# Getting Started with Create React App
+# VectorShift Pipeline Builder - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is the frontend interface for the VectorShift technical assessment. It is built using **React**, **ReactFlow** (for node canvas operations), and styled using **Tailwind CSS**.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Technology & Theme Setup
+
+- **Core**: React 18 & ReactFlow 11
+- **Styling**: Tailwind CSS 3
+- **Icons**: Lucide React
+- **Brand Palette**:
+  - Primary Theme Accent: `#513dd9` (VectorShift Indigo-Purple)
+  - Layout Tone: Neutral white surface layers paired with soft background tints (`#f8f7fc`).
+
+---
+
+## Installation & Configuration
+
+### Prerequisites
+
+Make sure you have **Node.js** (version 16 or higher) and **npm** installed.
+
+### Setup Steps
+
+1. Navigate to this directory:
+   ```bash
+   cd frontend
+   ```
+2. Install npm packages:
+   ```bash
+   npm install
+   ```
+
+---
+
+## Scripts & Commands
+
+In the project directory, you can run the following npm commands:
 
 ### `npm start`
 
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The page will reload automatically if you make edits to any files in `src/`.
 
 ### `npm run build`
 
 Builds the app for production to the `build` folder.\
 It correctly bundles React in production mode and optimizes the build for the best performance.
+The build is minified and the filenames include hashes.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Key File Structure
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `src/App.js`: Configures the base page layout, headers, and footer.
+- `src/index.css`: Imports Google Fonts and defines ReactFlow style overrides.
+- `src/toolbar.js`: Library of available draggable nodes.
+- `src/draggableNode.js`: Pill template for draggable items in the toolbar.
+- `src/components/baseNode.js`: The abstract node component wrapper.
+- `src/nodes/`: Directory containing all node types inheriting from `BaseNode`.
+- `src/submit.js`: Submit button and validation result modal.
+- `src/ui.js`: ReactFlow canvas component and drop calculations.
