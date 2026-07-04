@@ -106,29 +106,35 @@ export const PipelineUI = () => {
     <>
       <div
         ref={reactFlowWrapper}
-        className="w-full h-[70vh] bg-gray-50 p-4 rounded"
+        className="w-full h-[70vh] bg-gradient-to-b from-white to-[#f3f1fa] px-4 pb-4 sm:px-5 sm:pb-5"
       >
-        <ReactFlow
-          className="h-full bg-white rounded-md"
-          nodes={nodes}
-          edges={edges}
-          onNodesChange={onNodesChange}
-          onEdgesChange={onEdgesChange}
-          onConnect={onConnect}
-          onEdgeClick={(_, edge) => removeEdge(edge.id)}
-          onDrop={onDrop}
-          onDragOver={onDragOver}
-          deleteKeyCode={["Backspace", "Delete"]}
-          onInit={setReactFlowInstance}
-          nodeTypes={nodeTypes}
-          proOptions={proOptions}
-          snapGrid={[gridSize, gridSize]}
-          connectionLineType="smoothstep"
-        >
-          <Background color="#e6e6fb" gap={gridSize} />
-          <Controls />
-          <MiniMap />
-        </ReactFlow>
+        <div className="h-full w-full overflow-hidden rounded-2xl border border-[#e5e2f0] shadow-vs-lg">
+          <ReactFlow
+            className="h-full bg-white"
+            nodes={nodes}
+            edges={edges}
+            onNodesChange={onNodesChange}
+            onEdgesChange={onEdgesChange}
+            onConnect={onConnect}
+            onEdgeClick={(_, edge) => removeEdge(edge.id)}
+            onDrop={onDrop}
+            onDragOver={onDragOver}
+            deleteKeyCode={["Backspace", "Delete"]}
+            onInit={setReactFlowInstance}
+            nodeTypes={nodeTypes}
+            proOptions={proOptions}
+            snapGrid={[gridSize, gridSize]}
+            connectionLineType="smoothstep"
+          >
+            <Background color="#d5d0ec" gap={gridSize} size={1.5} />
+            <Controls />
+            <MiniMap
+              nodeColor="#ddd8f7"
+              maskColor="rgba(248, 247, 252, 0.75)"
+              style={{ borderRadius: 12 }}
+            />
+          </ReactFlow>
+        </div>
       </div>
     </>
   );

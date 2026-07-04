@@ -18,16 +18,21 @@ export const OutputNode = ({ id, data }) => {
       Icon={ArrowLeftCircle}
       width={300}
     >
-      <div className="flex flex-col gap-2">
-        <label className="text-xs font-medium text-gray-600">Output Name</label>
+      <div className="flex flex-col gap-3">
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          Output Name
+        </label>
         <AutoResizeTextInput
           value={currName}
           onChange={(e) => setCurrName(e.target.value)}
+          className="focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
         />
 
-        <label className="text-xs font-medium text-gray-600">Output Format</label>
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          Output Format
+        </label>
         <select
-          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          className="w-full rounded-lg border border-vs-200 bg-white px-3 py-1.5 text-sm text-[#1a1528] transition-colors hover:border-vs-300 focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
           value={outputType}
           onChange={(e) => setOutputType(e.target.value)}
         >

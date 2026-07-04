@@ -11,7 +11,7 @@ export function AutoResizeTextInput({ className = "", ...props }) {
       minRows={1}
       maxRows={8}
       className={clsx(
-        "w-full resize-none overflow-hidden rounded border border-gray-300 px-2 py-1 text-sm leading-5",
+        "w-full resize-none overflow-hidden rounded-lg border border-vs-200 bg-white px-3 py-1.5 text-sm leading-5 text-[#1a1528] placeholder-[#6b6585]/50 transition-colors hover:border-vs-300",
         className,
       )}
       {...props}
@@ -35,25 +35,34 @@ export default function BaseNode({
 
   return (
     <div className="max-w-xs" style={{ width }}>
-      <div className="bg-white border border-purple-200 rounded-md shadow-sm text-sm text-gray-800">
-        <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-purple-50">
-          <div className="flex items-center gap-2">
-            <div className="p-1 bg-purple-50 rounded">
-              <IconToRender className="w-4 h-4 text-purple-600" />
+      <div className="overflow-hidden rounded-xl border border-[#e5e2f0] bg-white shadow-vs-md transition-shadow duration-200 hover:shadow-vs-lg text-sm text-[#1a1528]">
+        {/* ── Header ───────────────────────────────── */}
+        <div className="relative flex items-center justify-between gap-2 px-3.5 py-2.5 bg-gradient-to-r from-vs-50 to-white border-b border-[#e5e2f0]">
+          {/* Left accent bar */}
+          <div className="absolute left-0 top-0 bottom-0 w-[3px] rounded-l-xl bg-gradient-to-b from-vs-500 to-vs-400" />
+
+          <div className="flex items-center gap-2.5 pl-1">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-vs-100/70 shadow-sm">
+              <IconToRender className="h-3.5 w-3.5 text-vs-600" />
             </div>
-            <div className="font-semibold text-purple-700">{label}</div>
+            <span className="font-bold text-vs-700 tracking-tight">
+              {label}
+            </span>
           </div>
+
           <button
             type="button"
             onClick={() => removeNode(id)}
-            className="rounded p-1 text-gray-400 transition hover:bg-red-50 hover:text-red-500"
+            className="rounded-lg p-1.5 text-[#6b6585]/50 transition-all duration-150 hover:bg-red-50 hover:text-red-500 hover:shadow-sm"
             aria-label={`Delete ${label} node`}
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <Trash2 className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="relative px-3 py-2" style={{ minHeight: height }}>
+        {/* ── Body ─────────────────────────────────── */}
+        <div className="relative px-3.5 py-3" style={{ minHeight: height }}>
+          {/* Input handles */}
           {inputs.map((h, i) => (
             <div
               key={`in-${h.id}`}
@@ -72,21 +81,23 @@ export default function BaseNode({
                 isConnectable
                 style={{
                   position: "relative",
-                  background: "#7c3aed",
-                  width: "10px",
-                  height: "10px",
+                  background: "#513dd9",
+                  width: "11px",
+                  height: "11px",
                   zIndex: 20,
                   marginLeft: "-1px",
+                  border: "2px solid #fff",
                 }}
               />
               {showInputLabels && h.label ? (
-                <span className="ml-2 rounded-full border border-purple-200 bg-purple-50 px-2 py-0.5 text-[10px] font-medium text-purple-700 whitespace-nowrap">
+                <span className="ml-2 rounded-full border border-vs-200 bg-vs-50 px-2 py-0.5 text-[10px] font-semibold text-vs-600 whitespace-nowrap shadow-sm">
                   {h.label}
                 </span>
               ) : null}
             </div>
           ))}
 
+          {/* Output handles */}
           {outputs.map((h, i) => (
             <Handle
               key={`out-${h.id}`}
@@ -96,13 +107,14 @@ export default function BaseNode({
               isConnectable
               style={{
                 top: `${(i + 1) * (100 / (outputs.length + 1))}%`,
-                background: "#7c3aed",
+                background: "#513dd9",
                 zIndex: 10,
+                border: "2px solid #fff",
               }}
             />
           ))}
 
-          <div className="pt-2">{children}</div>
+          <div className="pt-1">{children}</div>
         </div>
       </div>
     </div>

@@ -17,10 +17,12 @@ export const WebSearchNode = ({ id, data }) => {
       outputs={[{ id: "results", label: "Results" }]}
       width={320}
     >
-      <div className="flex flex-col gap-2">
-        <label className="text-xs font-medium text-gray-600">Search Provider</label>
+      <div className="flex flex-col gap-3">
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          Search Provider
+        </label>
         <select
-          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          className="w-full rounded-lg border border-vs-200 bg-white px-3 py-1.5 text-sm text-[#1a1528] transition-colors hover:border-vs-300 focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
           value={engine}
           onChange={(e) => setEngine(e.target.value)}
         >
@@ -30,11 +32,13 @@ export const WebSearchNode = ({ id, data }) => {
           <option value="Bing">Bing</option>
         </select>
 
-        <label className="text-xs font-medium text-gray-600">Max Results</label>
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          Max Results
+        </label>
         <input
           type="number"
           min={1}
-          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          className="w-full rounded-lg border border-vs-200 bg-white px-3 py-1.5 text-sm text-[#1a1528] transition-colors hover:border-vs-300 focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
           value={maxResults}
           onChange={(e) => setMaxResults(Number(e.target.value))}
         />

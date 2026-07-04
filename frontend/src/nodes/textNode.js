@@ -46,11 +46,14 @@ export const TextNode = ({ id, data }) => {
       Icon={Type}
       showInputLabels
     >
-      <div className="flex flex-col gap-2">
-        <label className="text-xs text-gray-600">Text</label>
+      <div className="flex flex-col gap-3">
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          Text
+        </label>
         <AutoResizeTextInput
           value={currText}
           onChange={(e) => setCurrText(e.target.value)}
+          className="focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
         />
       </div>
     </BaseNode>

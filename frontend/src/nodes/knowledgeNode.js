@@ -23,34 +23,43 @@ export const KnowledgeNode = ({ id, data }) => {
       outputs={[{ id: "chunks", label: "Chunks" }]}
       width={330}
     >
-      <div className="flex flex-col gap-2">
-        <label className="text-xs font-medium text-gray-600">Knowledge Base Name</label>
+      <div className="flex flex-col gap-3">
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          Knowledge Base Name
+        </label>
         <AutoResizeTextInput
           value={knowledgeBaseName}
           onChange={(e) => setKnowledgeBaseName(e.target.value)}
+          className="focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
         />
 
-        <label className="text-xs font-medium text-gray-600">Chunk Size</label>
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          Chunk Size
+        </label>
         <input
           type="number"
           min={1}
-          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          className="w-full rounded-lg border border-vs-200 bg-white px-3 py-1.5 text-sm text-[#1a1528] transition-colors hover:border-vs-300 focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
           value={chunkSize}
           onChange={(e) => setChunkSize(Number(e.target.value))}
         />
 
-        <label className="text-xs font-medium text-gray-600">Chunk Overlap</label>
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          Chunk Overlap
+        </label>
         <input
           type="number"
           min={0}
-          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          className="w-full rounded-lg border border-vs-200 bg-white px-3 py-1.5 text-sm text-[#1a1528] transition-colors hover:border-vs-300 focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
           value={chunkOverlap}
           onChange={(e) => setChunkOverlap(Number(e.target.value))}
         />
 
-        <label className="text-xs font-medium text-gray-600">Embedding Model</label>
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          Embedding Model
+        </label>
         <select
-          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          className="w-full rounded-lg border border-vs-200 bg-white px-3 py-1.5 text-sm text-[#1a1528] transition-colors hover:border-vs-300 focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
           value={embeddingModel}
           onChange={(e) => setEmbeddingModel(e.target.value)}
         >

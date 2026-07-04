@@ -29,31 +29,39 @@ export const LLMNode = ({ id, data }) => {
       width={320}
       Icon={Bot}
     >
-      <div className="flex flex-col gap-2">
-        <label className="text-xs font-medium text-gray-600">LLM Name</label>
+      <div className="flex flex-col gap-3">
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          LLM Name
+        </label>
         <input
-          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          className="w-full rounded-lg border border-vs-200 bg-white px-3 py-1.5 text-sm text-[#1a1528] transition-colors hover:border-vs-300 focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
           value={llmName}
           onChange={(e) => setLlmName(e.target.value)}
         />
 
-        <label className="text-xs font-medium text-gray-600">
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
           System Prompt
         </label>
         <AutoResizeTextInput
           value={systemPrompt}
           onChange={(e) => setSystemPrompt(e.target.value)}
+          className="focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
         />
 
-        <label className="text-xs font-medium text-gray-600">User Prompt</label>
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          User Prompt
+        </label>
         <AutoResizeTextInput
           value={userPrompt}
           onChange={(e) => setUserPrompt(e.target.value)}
+          className="focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
         />
 
-        <label className="text-xs font-medium text-gray-600">Model</label>
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          Model
+        </label>
         <select
-          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          className="w-full rounded-lg border border-vs-200 bg-white px-3 py-1.5 text-sm text-[#1a1528] transition-colors hover:border-vs-300 focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
           value={model}
           onChange={(e) => setModel(e.target.value)}
         >
@@ -63,29 +71,34 @@ export const LLMNode = ({ id, data }) => {
           <option value="Llama 3.1">Llama 3.1</option>
         </select>
 
-        <label className="text-xs font-medium text-gray-600">Temperature</label>
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          Temperature
+        </label>
         <input
           type="number"
           step="0.1"
           min="0"
           max="2"
-          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          className="w-full rounded-lg border border-vs-200 bg-white px-3 py-1.5 text-sm text-[#1a1528] transition-colors hover:border-vs-300 focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
           value={temperature}
           onChange={(e) => setTemperature(Number(e.target.value))}
         />
 
-        <label className="text-xs font-medium text-gray-600">Max Tokens</label>
+        <label className="text-xs font-semibold text-[#6b6585] uppercase tracking-wide">
+          Max Tokens
+        </label>
         <input
           type="number"
           min="1"
-          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          className="w-full rounded-lg border border-vs-200 bg-white px-3 py-1.5 text-sm text-[#1a1528] transition-colors hover:border-vs-300 focus:border-vs-400 focus:ring-2 focus:ring-vs-100"
           value={maxTokens}
           onChange={(e) => setMaxTokens(Number(e.target.value))}
         />
 
-        <label className="flex items-center gap-2 text-xs font-medium text-gray-600">
+        <label className="flex items-center gap-2 text-xs font-semibold text-[#6b6585] uppercase tracking-wide cursor-pointer">
           <input
             type="checkbox"
+            className="h-4 w-4 rounded border-vs-300 text-vs-600 focus:ring-vs-500 accent-vs-500 cursor-pointer"
             checked={usePersonalKeys}
             onChange={(e) => setUsePersonalKeys(e.target.checked)}
           />
