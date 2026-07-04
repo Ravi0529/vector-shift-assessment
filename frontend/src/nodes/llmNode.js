@@ -1,21 +1,97 @@
 // llmNode.js
 
-import BaseNode from "../components/baseNode";
+import { useState } from "react";
+import BaseNode, { AutoResizeTextInput } from "../components/baseNode";
+import { Bot } from "lucide-react";
 
 export const LLMNode = ({ id, data }) => {
+  const [llmName, setLlmName] = useState(data?.llmName || "GPT-4o");
+  const [model, setModel] = useState(data?.model || "GPT-4o");
+  const [temperature, setTemperature] = useState(data?.temperature || 0.7);
+  const [maxTokens, setMaxTokens] = useState(data?.maxTokens || 1024);
+  const [systemPrompt, setSystemPrompt] = useState(
+    data?.systemPrompt || "You are a helpful assistant.",
+  );
+  const [userPrompt, setUserPrompt] = useState(data?.userPrompt || "");
+  const [usePersonalKeys, setUsePersonalKeys] = useState(
+    data?.usePersonalKeys || false,
+  );
+
   return (
     <BaseNode
       id={id}
       label="LLM"
       inputs={[
-        { id: "system", label: "System" },
-        { id: "prompt", label: "Prompt" },
+        { id: "system", label: "System Prompt" },
+        { id: "prompt", label: "User Prompt" },
       ]}
       outputs={[{ id: "response", label: "Response" }]}
-      width={260}
-      height={110}
+      width={320}
+      Icon={Bot}
     >
-      <div className="text-sm text-gray-600">This is an LLM node.</div>
+      <div className="flex flex-col gap-2">
+        <label className="text-xs font-medium text-gray-600">LLM Name</label>
+        <input
+          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          value={llmName}
+          onChange={(e) => setLlmName(e.target.value)}
+        />
+
+        <label className="text-xs font-medium text-gray-600">
+          System Prompt
+        </label>
+        <AutoResizeTextInput
+          value={systemPrompt}
+          onChange={(e) => setSystemPrompt(e.target.value)}
+        />
+
+        <label className="text-xs font-medium text-gray-600">User Prompt</label>
+        <AutoResizeTextInput
+          value={userPrompt}
+          onChange={(e) => setUserPrompt(e.target.value)}
+        />
+
+        <label className="text-xs font-medium text-gray-600">Model</label>
+        <select
+          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          value={model}
+          onChange={(e) => setModel(e.target.value)}
+        >
+          <option value="GPT-4o">GPT-4o</option>
+          <option value="Claude Sonnet">Claude Sonnet</option>
+          <option value="Gemini 2.5 Pro">Gemini 2.5 Pro</option>
+          <option value="Llama 3.1">Llama 3.1</option>
+        </select>
+
+        <label className="text-xs font-medium text-gray-600">Temperature</label>
+        <input
+          type="number"
+          step="0.1"
+          min="0"
+          max="2"
+          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          value={temperature}
+          onChange={(e) => setTemperature(Number(e.target.value))}
+        />
+
+        <label className="text-xs font-medium text-gray-600">Max Tokens</label>
+        <input
+          type="number"
+          min="1"
+          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          value={maxTokens}
+          onChange={(e) => setMaxTokens(Number(e.target.value))}
+        />
+
+        <label className="flex items-center gap-2 text-xs font-medium text-gray-600">
+          <input
+            type="checkbox"
+            checked={usePersonalKeys}
+            onChange={(e) => setUsePersonalKeys(e.target.checked)}
+          />
+          Use Personal Keys
+        </label>
+      </div>
     </BaseNode>
   );
 };

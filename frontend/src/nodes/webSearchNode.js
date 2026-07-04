@@ -5,8 +5,8 @@ import BaseNode from "../components/baseNode";
 import { Search } from "lucide-react";
 
 export const WebSearchNode = ({ id, data }) => {
-  const [engine, setEngine] = useState(data?.engine || "google");
-  const [topK, setTopK] = useState(data?.topK || 3);
+  const [engine, setEngine] = useState(data?.engine || "Google");
+  const [maxResults, setMaxResults] = useState(data?.maxResults || 10);
 
   return (
     <BaseNode
@@ -18,24 +18,25 @@ export const WebSearchNode = ({ id, data }) => {
       width={320}
     >
       <div className="flex flex-col gap-2">
-        <label className="text-xs text-gray-600">Engine</label>
+        <label className="text-xs font-medium text-gray-600">Search Provider</label>
         <select
-          className="px-2 py-1 border rounded text-sm"
+          className="rounded border border-gray-300 px-2 py-1 text-sm"
           value={engine}
           onChange={(e) => setEngine(e.target.value)}
         >
-          <option value="google">Google</option>
-          <option value="bing">Bing</option>
-          <option value="ddg">DuckDuckGo</option>
+          <option value="Google">Google</option>
+          <option value="Tavily">Tavily</option>
+          <option value="SerpAPI">SerpAPI</option>
+          <option value="Bing">Bing</option>
         </select>
 
-        <label className="text-xs text-gray-600">Top K</label>
+        <label className="text-xs font-medium text-gray-600">Max Results</label>
         <input
           type="number"
           min={1}
-          className="px-2 py-1 border rounded text-sm"
-          value={topK}
-          onChange={(e) => setTopK(Number(e.target.value))}
+          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          value={maxResults}
+          onChange={(e) => setMaxResults(Number(e.target.value))}
         />
       </div>
     </BaseNode>
