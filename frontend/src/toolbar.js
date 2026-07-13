@@ -11,6 +11,7 @@ import {
   Globe,
   Search,
   Braces,
+  GitBranch,
 } from "lucide-react";
 
 export const PipelineToolbar = () => {
@@ -50,6 +51,7 @@ export const PipelineToolbar = () => {
           <DraggableNode type="apiRequest" label="API Request" Icon={Globe} />
           <DraggableNode type="webSearch" label="Web Search" Icon={Search} />
           <DraggableNode type="jsonParser" label="JSON Parser" Icon={Braces} />
+          <DraggableNode type="condition" label="Condition" Icon={GitBranch} />
         </div>
       </div>
     </div>

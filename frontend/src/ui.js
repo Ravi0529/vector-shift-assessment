@@ -15,6 +15,7 @@ import { JsonParserNode } from "./nodes/jsonParserNode";
 import { KnowledgeNode } from "./nodes/knowledgeNode";
 import { WebSearchNode } from "./nodes/webSearchNode";
 import { VectorSearchNode } from "./nodes/vectorSearchNode";
+import { ConditionNode } from "./nodes/conditionNode";
 
 import "reactflow/dist/style.css";
 
@@ -30,6 +31,7 @@ const nodeTypes = {
   knowledge: KnowledgeNode,
   webSearch: WebSearchNode,
   vectorSearch: VectorSearchNode,
+  condition: ConditionNode,
 };
 
 const selector = (state) => ({
